@@ -154,7 +154,7 @@ class OutMoneyLogic(QWidget, OutMoneyUI):
         data = self.manager.get_by_filter(filters)
         self.model.refresh(data)
 
-        self.total.setText(str(self.manager.get_total(filters)))
+        self.total.setText(str(round(self.manager.get_total(filters), 3)))
 
     def populate_combo(self):
         self.combo_manager.update_combo(self.name_search, ComboName.FR)
@@ -205,4 +205,4 @@ class OutMoneyLogic(QWidget, OutMoneyUI):
         total = 0
         for item in data:
             total += item.price
-        return total
+        return round(total, 3)

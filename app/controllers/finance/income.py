@@ -181,7 +181,7 @@ class EnteryLogic(QWidget, EnteryMoneyUI):
         self.model.refresh(data)
         self.tbl.repaint()
 
-        self.total.setText(str(self.manager.get_total(filters)))
+        self.total.setText(str(round(self.manager.get_total(filters), 3)))
 
     def populate_combo(self):
         self.combo_manager.update_combo(self.type_search, ComboName.INCOME)
@@ -214,4 +214,4 @@ class EnteryLogic(QWidget, EnteryMoneyUI):
         total = 0
         for item in data:
             total += item.price
-        return total
+        return round(total, 3)

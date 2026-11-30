@@ -124,7 +124,7 @@ class TransferLogic(QWidget, TransferUI):
             destination=Account.BANK.value
         )
         total = self.manager.get_total(filters_to_bank)
-        return total
+        return round(total, 3)
     
     def totals_to_caisse(self, price=None, operator=None, from_date=None, to_date=None):
         filters_to_caisse = self.manager.get_filter(
@@ -135,7 +135,7 @@ class TransferLogic(QWidget, TransferUI):
             destination=Account.CAISSE.value
         )
         total = self.manager.get_total(filters_to_caisse)
-        return total
+        return round(total, 3)
     
     def expense_income_totals(self, price=None, operator=None, from_date=None, to_date=None, in_bank=True):
         income_filters = self.income_manager.get_filter(
@@ -155,7 +155,7 @@ class TransferLogic(QWidget, TransferUI):
             in_bank=in_bank  # Assuming you want to filter expenses that are in the bank
         )
         expense_total = self.expenses_manager.get_total(expense_filters)
-        return income_total, expense_total
+        return round(income_total, 3), round(expense_total, 3)
     
     def totals_summary(self, price=None, operator=None, from_date=None, to_date=None):
         total_to_bank = self.totals_to_bank(price, operator, from_date, to_date)

@@ -310,6 +310,9 @@ border-top: none
         <property name="buttonSymbols">
          <enum>QAbstractSpinBox::UpDownArrows</enum>
         </property>
+        <property name="decimals">
+         <number>3</number>
+        </property>
         <property name="maximum">
          <double>111111111111111113774877033367601152.000000000000000</double>
         </property>
