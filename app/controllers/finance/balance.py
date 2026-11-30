@@ -80,9 +80,9 @@ class BalanceLogic(QWidget, BalanceUI):
         total_expenses, total_income = self.expenses_manager.get_total(expense_filters), self.income_manager.get_total(income_filters) 
         balance = self.manager.calculate_balance(total_income, total_expenses)
         
-        self.total_out.setText(str(total_expenses))
-        self.total_in.setText(str(total_income))
-        self.solde.setText(str(balance))
+        self.total_out.setText(str(round(total_expenses, 3)))
+        self.total_in.setText(str(round(total_income, 3)))
+        self.solde.setText(str(round(balance, 3)))
 
     def reset(self):
         self.operatore.setCurrentIndex(-1)

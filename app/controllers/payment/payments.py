@@ -50,7 +50,7 @@ class ViewPayment(QWidget, V):
         self.reg_tbl.setModel(self.model)
         set_header_resize_mode(self.reg_tbl, self.model)
 
-        self.total.setText(str(self.manager.get_total()))
+        self.total.setText(str(round(self.manager.get_total(), 3)))
         self.nb.setText(str(self.model.rowCount()))
         
     def open_popup(self):
@@ -79,7 +79,8 @@ class ViewPayment(QWidget, V):
         self.model.refresh(data)
         self.reg_tbl.repaint()
 
-        self.total.setText(str(self.manager.get_total(filters)))
+
+        self.total.setText(str(round(self.manager.get_total(filters), 3)))
         self.nb.setText(str(self.model.rowCount()))
 
     def select_student(self):
@@ -169,7 +170,7 @@ class ViewPayment(QWidget, V):
         
     def export(self, output_channel: ReportType):
         data = self.model.get_current_data()
-        total = self.manager.get_total()
+        total = self.total.text()
         self.manager.set_dynamic_metadata(
             data_to_export=data,
             total_price=total

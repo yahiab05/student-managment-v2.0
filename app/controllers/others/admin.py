@@ -13,6 +13,7 @@ class RoleLogic(QWidget, RoleUI):
 
         self.manager = get_model(ModelName.ROLES)
         self.user_manager = get_model(ModelName.USERS)
+        print(type(self.user_manager))
         self.combo_manager = get_combo_manager
 
         self.name_selected = ""
@@ -30,12 +31,11 @@ class RoleLogic(QWidget, RoleUI):
         self.all_btn.clicked.connect(self.select_deselect_all)
 
     def control(self, action:WorkingMode):
-        role = self.name.text()
+        role = self.name.text() if action == WorkingMode.ADD else self.name_search.currentText()
         students = self.students.isChecked()
         teachers = self.teachers.isChecked()
         classes = self.classes.isChecked()
         payment = self.payment.isChecked()
-        absents = self.absents.isChecked()
         money = self.money.isChecked()
         settings = self.settings.isChecked()
         user = self.user.isChecked()
@@ -47,7 +47,6 @@ class RoleLogic(QWidget, RoleUI):
             teachers=teachers,
             classes=classes,
             payment=payment,
-            absent=absents,
             money=money,
             settings=settings,
             user=user,
@@ -71,6 +70,8 @@ class RoleLogic(QWidget, RoleUI):
             else:
                 error("يرجى تحديد دور")
         self.combo_manager.update_cache_from_db(ComboName.ROLE)
+        self.reset()
+        self.populate_combo()
 
     def select_role(self):
         if self.name_search.currentText():
@@ -100,10 +101,12 @@ class RoleLogic(QWidget, RoleUI):
             return
         if self.name_selected:
             filters = self.manager.get_filter(role_name=self.name_selected)
-            self.manager.sup_security(text= "متأكد من حذف هذا الدور ؟", filter=filters)
+            self.manager.sup_security(widget=self, text= "متأكد من حذف هذا الدور ؟", filter=filters)
             self.combo_manager.update_cache_from_db(ComboName.ROLE)
         else:
-            error("يرجى تحديد دور")      
+            error("يرجى تحديد دور")    
+        self.reset()
+        self.populate_combo()
 
     def populate_combo(self):
         self.combo_manager.update_combo(self.name_search, ComboName.ROLE)
@@ -116,7 +119,6 @@ class RoleLogic(QWidget, RoleUI):
         self.teachers.setChecked(False)
         self.classes.setChecked(False)
         self.payment.setChecked(False)
-        self.absents.setChecked(False)
         self.money.setChecked(False)
         self.settings.setChecked(False)
         self.user.setChecked(False)
@@ -127,7 +129,6 @@ class RoleLogic(QWidget, RoleUI):
         self.teachers.setChecked(True)
         self.classes.setChecked(True)
         self.payment.setChecked(True)
-        self.absents.setChecked(True)
         self.money.setChecked(True)
         self.settings.setChecked(True)
         self.user.setChecked(True)
@@ -147,6 +148,7 @@ class UserLogic(QWidget, UserUI):
         self.show_users()
         self.populate_combo()
         self.setup()
+        self.tbl.setColumnHidden(0, True)  # Hide the ID column
 
     def setup(self):
         self.new_btn.clicked.connect(self.reset)
@@ -194,9 +196,9 @@ class UserLogic(QWidget, UserUI):
         row = self.tbl.currentRow()
         self.identifier = self.tbl.item(row, 0).text()
 
-        user = self.tbl.item(row, 0).text()
-        password = self.tbl.item(row, 1).text()
-        role = self.tbl.item(row, 2).text()
+        user = self.tbl.item(row, 1).text()
+        password = self.tbl.item(row, 2).text()
+        role = self.tbl.item(row, 3).text()
 
         self.user.setText(user)
         self.passwd.setText(password)
@@ -207,7 +209,7 @@ class UserLogic(QWidget, UserUI):
             error("يرجى تحديد مستخدم")
             return
         
-        self.manager.sup_security(id=self.identifier, text="متأكد من حذف هذا المستخدم ؟")
+        self.manager.sup_security(widget=self, id=self.identifier, text="متأكد من حذف هذا المستخدم ؟")
         self.show_users()
         self.reset()
         self.identifier = None

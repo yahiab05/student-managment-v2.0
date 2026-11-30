@@ -22,7 +22,7 @@ class EnteryTableModel(BaseTable):
         elif column == 2:
             return income.addition_date.strftime("%Y-%m-%d")
         elif column == 3:
-            return income.price
+            return round(income.price, 3)
         elif column == 4:
             return income.bill_number
         elif column == 5:
@@ -55,7 +55,7 @@ class OutMoneyTableModel(BaseTable):
         elif column == 2:
             return out.date.strftime("%Y-%m-%d")
         elif column == 3:
-            return out.price
+            return round(out.price, 3)
         elif column == 4:
             return out.bill_number
         elif column == 5:
@@ -130,7 +130,7 @@ class PaymentTableModel(BaseTable):
         elif column == 6:
             return payment.addition_date.strftime("%Y-%m-%d")
         elif column == 7:
-            return payment.price
+            return round(payment.price, 3)
         elif column == 8:
             return payment.way
         elif column == 9:
@@ -154,7 +154,7 @@ class TransferTableModel(BaseTable):
         if column == 0:
             return transfer.id
         elif column == 1:
-            return transfer.price
+            return round(transfer.price, 3)
         elif column == 2:
             return  "البنك" if transfer.origin == "bank" else "الخزينة"
         elif column == 3:

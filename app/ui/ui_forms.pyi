@@ -318,7 +318,6 @@ class RoleUI:
     teachers: QCheckBox
     classes: QCheckBox
     payment: QCheckBox
-    absents: QCheckBox
     money: QCheckBox
     settings: QCheckBox
     user: QCheckBox
@@ -502,3 +501,9 @@ class PrintingUI:
     printing_plain: QTextEdit
     cancel: QPushButton
     printing: QPushButton
+    
+class DBConfigUI:
+    ip: QLineEdit
+    password: QLineEdit
+    test_btn: QPushButton
+    confirm_btn: QPushButton
