@@ -24,11 +24,9 @@ def _build_engine(max_attempts: int = 5, delay: float = 2.0) -> Engine:
             global _configs
             if configurer.check_config_file_exists():
                 _configs = configurer.get_configuration()
-                print(f"Database configuration loaded from {configurer.path}.")
             else:
                 configurer.create_config_file(host="10.173.215.13", password="StrongPassword123!")
                 _configs = configurer.get_configuration()
-                print(f"Database configuration created and loaded from {configurer.path}.")
                 
             url = URL.create(
                 "mysql+pymysql",
@@ -46,7 +44,7 @@ def _build_engine(max_attempts: int = 5, delay: float = 2.0) -> Engine:
 
             return engine
         except Exception as e:
-            print(f"Database connection attempt failed: {e}. Retrying in {delay} seconds...")
+            last_error = e
             time.sleep(delay)
 
     raise RuntimeError(
