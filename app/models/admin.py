@@ -24,14 +24,14 @@ class Users(CRUD):
         if username:
             filters.append(self.db.table.username == username)
         if role:
-            filters.append(self.db.table.role == role)
+            filters.append(self.db.table.role_name == role)
         return filters
 
 
 class Login(CRUD):
     # Concrete child class for login records that uses the login table.
     def __init__(self):
-        super().__init__(table=ModelName.LOGIN)
+        super().__init__(table=ModelName.USERS)
         
     def check_login(self, username, password):
         filters = [

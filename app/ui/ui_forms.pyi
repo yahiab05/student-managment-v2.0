@@ -318,7 +318,6 @@ class RoleUI:
     teachers: QCheckBox
     classes: QCheckBox
     payment: QCheckBox
-    absents: QCheckBox
     money: QCheckBox
     settings: QCheckBox
     user: QCheckBox

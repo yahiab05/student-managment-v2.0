@@ -13,7 +13,8 @@ class ModelName(StrEnum):
 	STUDENT_HISTORY = STUDENTS_HISTORY = "students_history"
 	TEACHER = TEACHERS = "teachers"
 	TEACHER_HISTORY = TEACHERS_HISTORY = "teacher_history"
-	LOGIN = USER = USERS = "users"
+	LOGIN = auto() 
+	USER = USERS = "users"
 	BALANCE = auto()
 	TRANSFER = auto()
 	ACCESS = auto()
