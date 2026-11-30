@@ -464,34 +464,6 @@ border-top: none
        </widget>
       </item>
       <item>
-       <widget class="QPushButton" name="add_btn">
-        <property name="minimumSize">
-         <size>
-          <width>100</width>
-          <height>30</height>
-         </size>
-        </property>
-        <property name="maximumSize">
-         <size>
-          <width>150</width>
-          <height>16777215</height>
-         </size>
-        </property>
-        <property name="font">
-         <font>
-          <pointsize>15</pointsize>
-          <bold>false</bold>
-         </font>
-        </property>
-        <property name="styleSheet">
-         <string notr="true">background-color: rgb(95, 199, 94);</string>
-        </property>
-        <property name="text">
-         <string>إضافة</string>
-        </property>
-       </widget>
-      </item>
-      <item>
        <widget class="QPushButton" name="update_btn">
         <property name="minimumSize">
          <size>
@@ -516,6 +488,34 @@ border-top: none
         </property>
         <property name="text">
          <string>تغيير</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="add_btn">
+        <property name="minimumSize">
+         <size>
+          <width>100</width>
+          <height>30</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>150</width>
+          <height>16777215</height>
+         </size>
+        </property>
+        <property name="font">
+         <font>
+          <pointsize>15</pointsize>
+          <bold>false</bold>
+         </font>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background-color: rgb(95, 199, 94);</string>
+        </property>
+        <property name="text">
+         <string>إضافة</string>
         </property>
        </widget>
       </item>

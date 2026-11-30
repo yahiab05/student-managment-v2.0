@@ -25,7 +25,7 @@ class ClassesTableModel(BaseTable):
         elif column == 4:
             return class_obj.note
         elif column == 5:
-            return class_obj.price
+            return round(class_obj.price, 3)
         elif column == 9:
             return class_obj.user
         return None

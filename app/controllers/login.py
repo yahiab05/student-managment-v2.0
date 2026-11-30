@@ -5,7 +5,7 @@ from app.models import ModelName, get_model
 
 from app.controllers.mainWindow import mainWindow
 from app.ui.ui_forms import LoginUI
-from app.utils import set_username, load_gui, UiPath
+from app.utils import set_username, load_gui, UiPath, error
 
 class Login(QWidget, LoginUI):
     def __init__(self):
